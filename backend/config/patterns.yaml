@@ -1,0 +1,93 @@
+version: "1.0"
+patterns:
+  - id: email_address
+    entity_type: email
+    name: "Email Address"
+    regex: '(?i)\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b'
+    validator: null
+    description: "Standard email address pattern"
+
+  - id: phone_number
+    entity_type: phone
+    name: "Phone Number"
+    regex: '(?:\+?[1-9]\d{0,2}[ -]?)?(?:\(?\d{3}\)?[ -]?)\d{3}[ -]?\d{4}\b'
+    validator: "phone"
+    description: "International and domestic phone numbers"
+
+  - id: credit_card
+    entity_type: credit_card
+    name: "Credit Card Number"
+    regex: '\b(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|6(?:011|5[0-9]{2})[0-9]{12}|(?:2131|1800|35\d{3})\d{11})\b'
+    validator: "luhn"
+    description: "Credit card candidate verified with the Luhn checksum algorithm"
+
+  - id: us_ssn
+    entity_type: government_id
+    name: "US Social Security Number"
+    regex: '\b(?!000|666|9\d{2})\d{3}-(?!00)\d{2}-(?!0000)\d{4}\b'
+    validator: "ssn"
+    description: "US Social Security Number with area and group checks"
+
+  - id: indian_aadhaar
+    entity_type: government_id
+    name: "Indian Aadhaar Number"
+    regex: '\b[2-9]\d{3}[ -]?\d{4}[ -]?\d{4}\b'
+    validator: "verhoeff"
+    description: "Indian 12-digit Aadhaar number validated with Verhoeff checksum algorithm"
+
+  - id: indian_pan
+    entity_type: government_id
+    name: "Indian PAN"
+    regex: '\b[A-Z]{5}[0-9]{4}[A-Z]{1}\b'
+    validator: "pan"
+    description: "Indian Income Tax Permanent Account Number (PAN)"
+
+  - id: aws_access_key
+    entity_type: api_key
+    name: "AWS Access Key ID"
+    regex: '\b(?:AKIA|ABIA|ACCA|ASIA)[0-9A-Z]{16}\b'
+    validator: null
+    description: "AWS 20-character Access Key ID"
+
+  - id: aws_secret_key
+    entity_type: api_key
+    name: "AWS Secret Access Key"
+    regex: '(?i)(?:aws_secret_access_key|aws_secret_key|secret_key)\s*[:=]\s*["'']?([A-Za-z0-9/+=]{40})["'']?'
+    capture_group: 1
+    validator: null
+    description: "AWS 40-character secret access key assignment"
+
+  - id: github_token
+    entity_type: api_key
+    name: "GitHub Token"
+    regex: '\b(?:ghp_[a-zA-Z0-9]{20,40}|github_pat_[a-zA-Z0-9_]{50,90}|gho_[a-zA-Z0-9]{20,40}|ghs_[a-zA-Z0-9]{20,40})\b'
+    validator: null
+    description: "GitHub Personal Access Token or OAuth Token"
+
+  - id: google_api_key
+    entity_type: api_key
+    name: "Google API Key"
+    regex: '\bAIza[0-9A-Za-z-_]{35}\b'
+    validator: null
+    description: "Google Cloud / Firebase API key"
+
+  - id: slack_token
+    entity_type: api_key
+    name: "Slack Token"
+    regex: '\bxox[baprs]-[0-9a-zA-Z]{10,48}\b'
+    validator: null
+    description: "Slack Bot, User, or Workspace token"
+
+  - id: private_key_block
+    entity_type: api_key
+    name: "Private Key"
+    regex: '-----BEGIN (?:RSA |EC |DSA |OPENSSH )?PRIVATE KEY-----'
+    validator: null
+    description: "PEM encoded private cryptographic key header"
+
+  - id: jwt_token
+    entity_type: api_key
+    name: "JSON Web Token (JWT)"
+    regex: '\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b'
+    validator: null
+    description: "Signed JSON Web Token candidate"

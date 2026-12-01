@@ -1,0 +1,86 @@
+version: "1.0"
+
+limits:
+  max_file_size_bytes: 26214400 # 25 MB (FR-1.8)
+  max_text_line_length: 10000
+
+discovery:
+  supported_extensions:
+    - ".txt"
+    - ".py"
+    - ".js"
+    - ".jsx"
+    - ".ts"
+    - ".tsx"
+    - ".json"
+    - ".env"
+    - ".csv"
+    - ".docx"
+    - ".pdf"
+    - ".xlsx"
+    - ".yaml"
+    - ".yml"
+    - ".xml"
+    - ".html"
+    - ".sql"
+    - ".sh"
+    - ".bash"
+    - ".ini"
+    - ".conf"
+    - ".cfg"
+
+  default_exclude_dirs:
+    - ".git"
+    - "node_modules"
+    - "venv"
+    - ".venv"
+    - "__pycache__"
+    - ".idea"
+    - ".vscode"
+    - "dist"
+    - "build"
+    - ".next"
+    - "coverage"
+    - ".pytest_cache"
+
+  binary_skip_extensions:
+    - ".png"
+    - ".jpg"
+    - ".jpeg"
+    - ".gif"
+    - ".ico"
+    - ".exe"
+    - ".dll"
+    - ".so"
+    - ".dylib"
+    - ".bin"
+    - ".zip"
+    - ".tar"
+    - ".gz"
+    - ".7z"
+    - ".rar"
+    - ".iso"
+    - ".woff"
+    - ".woff2"
+    - ".ttf"
+    - ".eot"
+    - ".mp4"
+    - ".mp3"
+    - ".wav"
+    - ".avi"
+    - ".pyc"
+    - ".class"
+
+git:
+  default_clone_depth: 50
+  temp_clone_dir: "temp_clones"
+
+ner:
+  enabled: true
+  provider: "spacy" # or "presidio", "transformer"
+  spacy_model: "en_core_web_sm"
+  entities:
+    - "PERSON"
+    - "GPE"
+    - "LOC"
+    - "ORG"

@@ -1,0 +1,64 @@
+version: "1.0"
+
+thresholds:
+  critical: 8.5
+  high: 6.0
+  medium: 3.5
+  low: 0.0
+
+entity_base_weights:
+  api_key: 9.0
+  credit_card: 8.5
+  government_id: 8.0
+  high_entropy: 7.0
+  email: 4.0
+  phone: 4.0
+  person: 3.5
+  location: 3.0
+  organization: 2.0
+
+file_context_modifiers:
+  # Matches against file name or path (case-insensitive substring or extension)
+  high_risk_patterns:
+    - ".env"
+    - "credentials"
+    - "secret"
+    - "id_rsa"
+    - "private"
+    - "password"
+    - "token"
+    - ".key"
+    - ".pem"
+  high_risk_bonus: 2.0
+
+  medium_risk_patterns:
+    - "config"
+    - "settings"
+    - ".sql"
+    - ".dump"
+  medium_risk_bonus: 1.0
+
+  low_risk_patterns:
+    - "test"
+    - "mock"
+    - "fixture"
+    - "sample"
+    - "example"
+    - ".md"
+    - "doc"
+  low_risk_reduction: 1.5
+
+proximity:
+  enabled: true
+  window_lines: 5
+  bonus: 2.5
+  synergy_groups:
+    - name: "identity_cluster"
+      entities: ["person", "location", "phone", "email"]
+      min_distinct_entities: 2
+    - name: "financial_identity"
+      entities: ["person", "credit_card"]
+      min_distinct_entities: 2
+    - name: "credential_leak"
+      entities: ["api_key", "email"]
+      min_distinct_entities: 2

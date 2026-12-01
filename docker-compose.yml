@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: pdes-db
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-pdes_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pdes_password}
+      POSTGRES_DB: ${POSTGRES_DB:-pdes}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pdes_postgres_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pdes_user -d pdes"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: pdes-backend
+    restart: always
+    environment:
+      - DATABASE_URL=postgresql+psycopg://pdes_user:pdes_password@db:5432/pdes
+      - PORT=8000
+      - HOST=0.0.0.0
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./backend/config:/app/config
+      - ./sample_data:/app/sample_data
+      - pdes_uploads:/tmp/pdes_uploads
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: pdes-frontend
+    restart: always
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  pdes_postgres_data:
+  pdes_uploads:

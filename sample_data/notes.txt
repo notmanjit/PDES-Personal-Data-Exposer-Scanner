@@ -1,0 +1,14 @@
+CUSTOMER INCIDENT NOTES
+Date: 2026-11-20
+Reported By: Dr. Gregory House
+
+Customer Profile:
+Name: Alice Walker
+Address: 742 Evergreen Terrace, Springfield
+Phone: 555-019-4821
+Email: alice.walker@springfield-health.org
+
+Organization: Springfield General Hospital LLC
+Notes:
+Patient billing details and contact information were verified during intake.
+Billing team requested payment confirmation via credit card ending in 0366.

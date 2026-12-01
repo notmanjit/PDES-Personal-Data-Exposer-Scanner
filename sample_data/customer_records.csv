@@ -1,0 +1,4 @@
+customer_id,name,email,phone,credit_card,tax_id
+101,Johnathan Miller,john.miller@example.org,+1-202-555-0143,4532015112830366,ABCDE1234F
+102,Sarah Connor,sarah.c@sky-net.io,+44 20 7946 0912,5424180123456789,123-45-6789
+103,Amitabh Sharma,amitabh.sharma@example.in,+91-98765-43210,378282246310005,9876 5432 1098
